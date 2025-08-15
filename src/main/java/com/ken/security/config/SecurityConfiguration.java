@@ -27,7 +27,7 @@ public class SecurityConfiguration {
                 .csrf()
                 .disable()
                 .authorizeHttpRequests()
-                .requestMatchers("") // Any requests in this list
+                .requestMatchers("/api/v1/auth/**") // Any requests in this list
                 .permitAll()
                 .anyRequest()
                 .authenticated()
