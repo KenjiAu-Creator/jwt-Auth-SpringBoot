@@ -11,18 +11,21 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/v1/auth")
 @RequiredArgsConstructor
 public class AuthenticationController {
+
+    private final AuthenticationService service;
+
     // Register
     @PostMapping("/register")
     public ResponseEntity<AuthenticationResponse> register(
             @RequestBody RegisterRequest request
     ) {
-        // implement the register request
+        return ResponseEntity.ok(service.register(request));
     }
     // Authenticate
     @PostMapping("/authenticate")
     public ResponseEntity<AuthenticationResponse> register(
             @RequestBody AuthenticateRequest request
     ) {
-        // implement the Auth request
+        return ResponseEntity.ok(service.authenticate(request));
     }
 }
